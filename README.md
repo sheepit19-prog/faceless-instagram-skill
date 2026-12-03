@@ -12,10 +12,12 @@ the numbers per Reel here, good or bad. Nothing below is proven yet.
 
 ### Already in this fork
 
-Upstream fixes that were waiting as unmerged pull requests, read and tested:
+Upstream fixes that were waiting as unmerged pull requests, read and merged
+(tested on Windows unless noted):
 
 - Windows: no crash on emoji when the scripts run through a pipe (upstream #58)
-- Skills find their own scripts once installed (`${CLAUDE_SKILL_DIR}`, #92)
+- Skills find their own scripts once installed (`${CLAUDE_SKILL_DIR}`, #92;
+  merged, not yet tested from an installed skill)
 - `hookscore.py` no longer penalises hooks that start with "You", "Some" or "His" (#18)
 - All 26 formula regexes now match their own example (#66)
 
@@ -23,7 +25,7 @@ Upstream fixes that were waiting as unmerged pull requests, read and tested:
 
 1. **Caption clean-up that flags instead of rewrites.** Invisible characters and
    dashes fixed, stock phrases only flagged: rewriting a factual caption once
-   invented a link that was not in the source.
+   added a claim that was not in the source.
 2. **Non-English text.** Turkish (and any non-ASCII) letters in hashtags,
    names and word counts.
 3. **Faceless hook scoring.** The first frame and the on-screen line carry the
