@@ -1,3 +1,43 @@
+# Faceless Instagram skill (fork)
+
+A fork of [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill)
+for **faceless** accounts: no face on camera, no own voice, Reels built from
+animation, footage and a synthetic voice. The original is written for a person
+who talks to camera and sells a service. Most of it still applies; the parts
+that assume a face are what this fork changes.
+
+**Status, honestly:** day one. We are using this fork to grow our own first
+faceless account (sports science, opening December 2026) and we will publish
+the numbers per Reel here, good or bad. Nothing below is proven yet.
+
+### Already in this fork
+
+Upstream fixes that were waiting as unmerged pull requests, read and tested:
+
+- Windows: no crash on emoji when the scripts run through a pipe (upstream #58)
+- Skills find their own scripts once installed (`${CLAUDE_SKILL_DIR}`, #92)
+- `hookscore.py` no longer penalises hooks that start with "You", "Some" or "His" (#18)
+- All 26 formula regexes now match their own example (#66)
+
+### What we are adding, in the order the account needs it
+
+1. **Caption clean-up that flags instead of rewrites.** Invisible characters and
+   dashes fixed, stock phrases only flagged: rewriting a factual caption once
+   invented a link that was not in the source.
+2. **Non-English text.** Turkish (and any non-ASCII) letters in hashtags,
+   names and word counts.
+3. **Faceless hook scoring.** The first frame and the on-screen line carry the
+   hook, not a face. Object and third-person openers ("This bridge...") are not
+   a weakness.
+4. **Timing from the real voice file** instead of words per minute.
+5. **First-frame motion check** for rendered Reels.
+6. **Licence and label checklist:** music credit lines, AI-content label.
+7. Review and merge upstream #90 (captured text treated as data, disclosures kept).
+
+Everything below this line is the original README.
+
+---
+
 # The Instagram agent skill
 
 Thirteen Claude skills that run an Instagram account. Free, MIT, no signup, no
