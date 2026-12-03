@@ -11,14 +11,21 @@ description: >-
 
 # ig-human
 
-Two tools live in this folder and they both actually run. Use them. Do not
+Three tools live in this folder and they all actually run. Use them. Do not
 eyeball this.
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/humanize.py" draft.txt --report
 python3 "${CLAUDE_SKILL_DIR}/detect.py" draft.txt
 python3 "${CLAUDE_SKILL_DIR}/detect.py" before.txt after.txt
+python3 "${CLAUDE_SKILL_DIR}/clean.py" draft.txt -o clean.txt   # fix invisible chars and dashes, flag the rest
 ```
+
+**For factual captions use `clean.py` instead of `humanize.py`.** It fixes the
+invisible characters and dashes but never swaps a word; stock phrases and
+structures come back as flags for you to rewrite by hand. A regex that rewrites
+a sentence about a real event can change what it claims. It also keeps family
+emoji, skin tones and the England, Scotland and Wales flags intact.
 
 Both read `slop.json`: 154 stock words and phrases with plain-English
 replacements, 18 invisible character classes, 11 typographic substitutions and

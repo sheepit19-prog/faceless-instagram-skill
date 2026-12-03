@@ -21,13 +21,22 @@ Upstream fixes that were waiting as unmerged pull requests, read and merged
 - `hookscore.py` no longer penalises hooks that start with "You", "Some" or "His" (#18)
 - All 26 formula regexes now match their own example (#66)
 
+Our own additions:
+
+- **`skills/ig-human/clean.py`: caption clean-up that flags instead of
+  rewrites.** Invisible characters and dashes fixed, stock phrases only
+  flagged: rewriting a factual caption once added a claim that was not in the
+  source. Keeps family emoji, skin tones and the UK nation flags. `--selftest`.
+- **`caption.py` reads non-English captions.** Hashtags, mentions and names with
+  Turkish or accented letters are counted; £, € and ₺ amounts count as
+  concrete. `--reels` shows the shorter Reels tab window (~60 characters, a
+  third-party figure, not official).
+
 ### What we are adding, in the order the account needs it
 
-1. **Caption clean-up that flags instead of rewrites.** Invisible characters and
-   dashes fixed, stock phrases only flagged: rewriting a factual caption once
-   added a claim that was not in the source.
-2. **Non-English text.** Turkish (and any non-ASCII) letters in hashtags,
-   names and word counts.
+1. ~~Caption clean-up that flags instead of rewrites~~ (done, above)
+2. **Non-English text in the hook tools.** `caption.py` is done; `hookscore.py`
+   and `beats.py` still split words on ASCII letters only.
 3. **Faceless hook scoring.** The first frame and the on-screen line carry the
    hook, not a face. Object and third-person openers ("This bridge...") are not
    a weakness.

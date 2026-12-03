@@ -19,6 +19,10 @@ Usage
   python3 caption.py caption.txt --keywords "proposal software,client contract"
   pbpaste | python3 caption.py -
   python3 caption.py caption.txt --json
+  python3 caption.py caption.txt --reels      # the shorter Reels tab window
+
+Hashtags, mentions and names accept non-ASCII letters (Turkish, accents), and
+amounts in pounds, euros and lira count as concrete, not only dollars.
 """
 
 import argparse
@@ -29,18 +33,20 @@ import textwrap
 
 LIMIT = 2200             # Instagram's hard caption limit.
 TRUNCATE = 125           # Roughly where the feed cuts to "... more".
+REELS_TRUNCATE = 60      # The Reels tab shows ~55-60. Third-party guides, not official.
 HASHTAG_LIMIT = 5        # Instagram's cap per post or reel since 18 Dec 2025,
                          # down from 30. Announced by the @Creators account:
                          # "using fewer (up to 5) more targeted hashtags,
                          # rather than many generic ones, can improve both your
                          # content's performance and people's experience".
 
-HASHTAG_RE = re.compile(r"(?:^|\s)(#[A-Za-z0-9_]+)")
-MENTION_RE = re.compile(r"(?:^|\s)(@[A-Za-z0-9_.]+)")
+HASHTAG_RE = re.compile(r"(?:^|\s)(#\w+)")
+MENTION_RE = re.compile(r"(?:^|\s)(@[\w.]+)")
 LINK_RE = re.compile(r"https?://\S+|\bwww\.\S+|\b[a-z0-9-]+\.(?:com|co|io|net|org|ai|app)/\S*",
                      re.IGNORECASE)
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿←-⇿️]")
-CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+CONCRETE_RE = re.compile(r"[$£€₺]\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-ZÇĞİÖŞÜ][a-zçğıöşü]{2,}\b",
+                         re.MULTILINE)
 
 ASKS = [
     (re.compile(r"(?i)\bcomment (?:the word |\")?[A-Z0-9]{2,}\b"), "comment a keyword"),
@@ -197,6 +203,8 @@ def main():
     ap.add_argument("input", nargs="?", default="-", help="caption file, or - for stdin")
     ap.add_argument("--truncate", type=int, default=TRUNCATE,
                     help=f"characters shown before '... more' (default {TRUNCATE})")
+    ap.add_argument("--reels", action="store_true",
+                    help=f"use the Reels tab window ({REELS_TRUNCATE} characters)")
     ap.add_argument("--keywords", default="", help="comma-separated terms you want to be found for")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
@@ -208,7 +216,8 @@ def main():
             stream.reconfigure(encoding="utf-8")
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
-    a = analyse(raw, cut=args.truncate, keywords=args.keywords.split(","))
+    cut = REELS_TRUNCATE if args.reels else args.truncate
+    a = analyse(raw, cut=cut, keywords=args.keywords.split(","))
     if args.json:
         print(json.dumps(a, indent=2, ensure_ascii=False))
     else:
